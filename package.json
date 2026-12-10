@@ -22,7 +22,7 @@
       "title": "Text Separator",
       "description": "What to insert between copied selections.",
       "type": "dropdown",
-      "required": true,
+      "required": false,
       "default": "newline",
       "data": [
         { "title": "New line", "value": "newline" },
