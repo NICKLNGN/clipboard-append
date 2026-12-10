@@ -1,0 +1,47 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "clipboard-append",
+  "title": "Clipboard Append",
+  "description": "Append selected text to the macOS clipboard and paste it all at once.",
+  "icon": "icon.png",
+  "author": "nickzihanlin-beep",
+  "platforms": ["macOS"],
+  "categories": ["Productivity", "System"],
+  "commands": [
+    {
+      "name": "append-selection",
+      "title": "Append Selection to Clipboard",
+      "description": "Add the selected text after the current clipboard text.",
+      "mode": "no-view",
+      "keywords": ["copy", "merge", "追加复制"]
+    }
+  ],
+  "preferences": [
+    {
+      "name": "separator",
+      "title": "Text Separator",
+      "description": "What to insert between copied selections.",
+      "type": "dropdown",
+      "required": true,
+      "default": "newline",
+      "data": [
+        { "title": "New line", "value": "newline" },
+        { "title": "Blank line", "value": "blankLine" },
+        { "title": "Space", "value": "space" },
+        { "title": "No separator", "value": "none" }
+      ]
+    }
+  ],
+  "scripts": {
+    "build": "ray build -e dist",
+    "dev": "ray develop",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@raycast/api": "2.15.1"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  },
+  "private": true
+}
