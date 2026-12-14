@@ -1,39 +1,50 @@
 # Clipboard Append
 
-一个 macOS Raycast 扩展。把选中的文字或 Finder 中的文件追加到系统剪贴板，用普通的 `⌘V` 一次粘贴。
+**English** · [简体中文](docs/README.zh-CN.md) · [日本語](docs/README.ja.md) · [Español](docs/README.es.md)
 
-Windows 版为独立应用，支持同样的文字和文件追加。参见 [Windows 使用说明](windows/README.md)。
+Copy the first selection, add more from other windows, then paste once. Clipboard Append works as a **Raycast extension on macOS** and a **standalone tray app on Windows**.
 
-## 安装
+## What you can do
 
-需要 macOS、Raycast、Node.js 22.14+、npm，以及 Xcode Command Line Tools 或 Xcode（用于编译文件剪贴板助手）。
+- **Join text from different documents or windows.** Copy `ABC-` from a PDF, append `123` from an email, and paste `ABC-123` into a search box or form.
+- **Gather bits of text for a message or issue.** Collect a short quote from a document and a reference from a browser tab. The join adds no spaces or newlines, so include punctuation in your selection when you want it between snippets.
+- **Collect attachments from different folders.** Copy a PDF from Downloads, append a screenshot from another folder, and paste both into a folder for the report.
+- **Assemble a handoff from several project locations.** Copy drawings from one window, append a folder of reference files from another, and paste the whole batch into a handoff folder.
+
+## How to use it
+
+| Action | macOS | Windows |
+| --- | --- | --- |
+| Start a new group | `⌘C` | `Ctrl+C` |
+| Append another selection | `⌥⌘C` (suggested binding) | `Ctrl+Alt+C` |
+| Paste the group | `⌘V` | `Ctrl+V` |
+
+1. **Text:** Copy the first snippet, select text in another document or window, and press the append shortcut. Repeat as needed, then paste into your destination.
+2. **Files:** In Finder or File Explorer, copy the first batch of files or folders. Select the next batch in the same or a different window and press append. Open the destination folder and paste once.
+
+Text is pasted as plain text. Spaces and line breaks at the join are removed, while whitespace inside each snippet is preserved. File batches keep one entry per source path. Use text and files in separate groups. A regular copy starts a fresh group.
+
+## Install or build
+
+### macOS
+
+Install Raycast, Node.js 22.14 or newer, npm, and Xcode Command Line Tools or Xcode. Clone the repo and run from its root:
 
 ```sh
 npm ci
 npm run dev
 ```
 
-在 Raycast 搜索 **Append Selection to Clipboard**，按 `⌘K` 打开操作菜单，选择 **Configure Command → Set Hotkey**，录入全局快捷键，例如 `⌥⌘C`。首次运行时，如 macOS 或 Raycast 提示授予权限，按提示操作。
+In Raycast Settings, open **Clipboard Append** and assign `⌥⌘C` to **Append Selection to Clipboard** using **Add Hotkey**. Follow any macOS permission prompt for Raycast to read selections. To check a build, run `npm run typecheck` and `npm run build`.
 
-## 使用
+### Windows
 
-1. 选中第一段文字，按 `⌘C`。
-2. 在当前窗口或另一个 App 选中第二段文字，按追加快捷键。可重复追加更多段。
-3. 回到目标窗口，按 `⌘V`。想开始新的一组时，按普通的 `⌘C`。
+Download the x64 executable for Intel or AMD, or the ARM64 executable for Windows on Arm, from [GitHub Releases](https://github.com/nickzihanlin-beep/clipboard-append/releases). Run it from Windows. It stays in the notification area, where you can quit it. The current executables are unsigned. Build and merge logic have been checked, but the full shortcut-to-paste flow is still awaiting a Windows desktop test.
 
-两段文字直接拼接。比如先复制「你好」，再追加「世界」，一次粘贴得到「你好世界」。拼接处会去掉前一段末尾和后一段开头的空格、换行等空白，段内的空白照常保留。剪贴板没有可读文本时，命令按原样复制选区。合并结果是纯文本，命令只在触发时读取剪贴板和选区。
-
-### 追加文件和文件夹
-
-1. 在 Finder 里选中第一批文件或文件夹，按 `⌘C`。
-2. 在同一个 Finder 窗口或另一个窗口选中下一批，按同一个追加快捷键。
-3. 打开目标文件夹，按 `⌘V` 一次粘贴。重复选中同一路径只会保留一份。
-
-文件模式会写入 Finder 可直接粘贴的文件项。剪贴板里没有文件时，从当前选中的文件开始一组。
-
-## 开发
+To build from source with the .NET 10 SDK:
 
 ```sh
-npm run typecheck
-npm run build
+dotnet publish windows/ClipboardAppend.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=none
 ```
+
+Use `win-arm64` for ARM64. The Windows app uses standard `Ctrl+C` to capture the selection. Windows may block this in applications running as administrator.
