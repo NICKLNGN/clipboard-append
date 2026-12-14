@@ -49,6 +49,10 @@ dotnet publish windows/ClipboardAppend.csproj -c Release -r win-x64 --self-conta
 
 Usa `win-arm64` para ARM64. La versión de Windows obtiene la selección mediante el atajo estándar `Ctrl+C`. Windows puede bloquear esa acción en aplicaciones ejecutadas como administrador.
 
+## Contacto
+
+Para consultas sobre el proyecto o propuestas de colaboración, escribe a [hzl0068@outlook.com](mailto:hzl0068@outlook.com). Para informar de un error o sugerir una función, [abre una incidencia en GitHub](https://github.com/NICKLNGN/clipboard-append/issues/new).
+
 ## Licencia
 
 Clipboard Append se distribuye con la [licencia MIT](../LICENSE). Las versiones autónomas de Windows incluyen [licencias y avisos independientes para .NET](../windows/licenses/README.md).

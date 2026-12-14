@@ -49,6 +49,10 @@ dotnet publish windows/ClipboardAppend.csproj -c Release -r win-x64 --self-conta
 
 把 `win-x64` 换成 `win-arm64` 即可构建 ARM64 版。应用通过标准的 `Ctrl+C` 读取选区，Windows 可能会在以管理员身份运行的应用中拦截该操作。
 
+## 联系
+
+项目咨询或合作请发邮件至 [hzl0068@outlook.com](mailto:hzl0068@outlook.com)。Bug 和功能建议请[提交 GitHub Issue](https://github.com/NICKLNGN/clipboard-append/issues/new)。
+
 ## 许可证
 
 项目采用 [MIT 许可证](../LICENSE)。Windows 自包含包内的 .NET 组件附有[独立的许可证和第三方声明](../windows/licenses/README.md)。
