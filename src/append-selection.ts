@@ -1,6 +1,24 @@
-import { Clipboard, getSelectedText, showHUD } from "@raycast/api";
+import { execFile } from "node:child_process";
+import { join } from "node:path";
+import { promisify } from "node:util";
+import {
+  Clipboard,
+  environment,
+  getFrontmostApplication,
+  getSelectedFinderItems,
+  getSelectedText,
+  showHUD,
+} from "@raycast/api";
+
+const runFileClipboard = promisify(execFile);
 
 export default async function appendSelection() {
+  const app = await getFrontmostApplication().catch(() => undefined);
+  if (app?.bundleId === "com.apple.finder") {
+    await appendFinderSelection();
+    return;
+  }
+
   // Read the base first because Raycast may use the clipboard to get the selection.
   let clipboardText: string | undefined;
   try {
@@ -35,4 +53,22 @@ export default async function appendSelection() {
   }
 
   await showHUD("Copied to clipboard · ⌘V to paste");
+}
+
+async function appendFinderSelection() {
+  const items = await getSelectedFinderItems().catch(() => []);
+  if (items.length === 0) {
+    await showHUD("Select files or folders in Finder and try again");
+    return;
+  }
+
+  try {
+    const helper = join(environment.assetsPath, "append-file-clipboard");
+    await runFileClipboard(helper, items.map(({ path }) => path), { timeout: 5000 });
+  } catch {
+    await showHUD("Couldn’t update the file clipboard · try again");
+    return;
+  }
+
+  await showHUD("Files copied · ⌘V to paste in Finder");
 }

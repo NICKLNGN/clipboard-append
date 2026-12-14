@@ -3,3 +3,4 @@ dist/
 .raycast/
 .DS_Store
 raycast-env.d.ts
+assets/append-file-clipboard
