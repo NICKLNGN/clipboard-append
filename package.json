@@ -16,22 +16,6 @@
       "keywords": ["copy", "merge", "追加复制"]
     }
   ],
-  "preferences": [
-    {
-      "name": "separator",
-      "title": "Text Separator",
-      "description": "What to insert between copied selections.",
-      "type": "dropdown",
-      "required": false,
-      "default": "newline",
-      "data": [
-        { "title": "New line", "value": "newline" },
-        { "title": "Blank line", "value": "blankLine" },
-        { "title": "Space", "value": "space" },
-        { "title": "No separator", "value": "none" }
-      ]
-    }
-  ],
   "scripts": {
     "build": "ray build -e dist",
     "dev": "ray develop",

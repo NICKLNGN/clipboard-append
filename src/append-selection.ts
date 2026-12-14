@@ -1,11 +1,4 @@
-import { Clipboard, getPreferenceValues, getSelectedText, showHUD } from "@raycast/api";
-
-const separators = {
-  newline: "\n",
-  blankLine: "\n\n",
-  space: " ",
-  none: "",
-};
+import { Clipboard, getSelectedText, showHUD } from "@raycast/api";
 
 export default async function appendSelection() {
   // Read the base first because Raycast may use the clipboard to get the selection.
@@ -30,9 +23,8 @@ export default async function appendSelection() {
     return;
   }
 
-  const { separator } = getPreferenceValues<{ separator: keyof typeof separators }>();
   const joined = clipboardText
-    ? clipboardText + (separators[separator] ?? separators.newline) + selection
+    ? clipboardText.trimEnd() + selection.trimStart()
     : selection;
 
   try {
