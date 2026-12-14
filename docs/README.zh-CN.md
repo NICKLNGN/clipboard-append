@@ -39,7 +39,7 @@ npm run dev
 
 ### Windows
 
-从 [GitHub Releases](https://github.com/nickzihanlin-beep/clipboard-append/releases) 下载对应的 EXE。Intel 或 AMD 电脑用 x64，Windows on Arm 用 ARM64。双击后程序在任务栏通知区域运行，可通过托盘图标退出。当前 EXE 未签名，构建和合并逻辑已验证，Windows 桌面上的快捷键到粘贴流程待实测。
+从 [GitHub Releases](https://github.com/nickzihanlin-beep/clipboard-append/releases) 下载对应的 ZIP。Intel 或 AMD 电脑用 x64，Windows on Arm 用 ARM64。解压后查看运行时许可证，再双击其中的 EXE。程序在任务栏通知区域运行，可通过托盘图标退出。当前 EXE 未签名，构建和合并逻辑已验证，Windows 桌面上的快捷键到粘贴流程待实测。
 
 使用 .NET 10 SDK 从源码构建：
 
@@ -48,3 +48,7 @@ dotnet publish windows/ClipboardAppend.csproj -c Release -r win-x64 --self-conta
 ```
 
 把 `win-x64` 换成 `win-arm64` 即可构建 ARM64 版。应用通过标准的 `Ctrl+C` 读取选区，Windows 可能会在以管理员身份运行的应用中拦截该操作。
+
+## 许可证
+
+项目采用 [MIT 许可证](../LICENSE)。Windows 自包含包内的 .NET 组件附有[独立的许可证和第三方声明](../windows/licenses/README.md)。

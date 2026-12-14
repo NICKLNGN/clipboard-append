@@ -39,7 +39,7 @@ In Raycast Settings, open **Clipboard Append** and assign `⌥⌘C` to **Append 
 
 ### Windows
 
-Download the x64 executable for Intel or AMD, or the ARM64 executable for Windows on Arm, from [GitHub Releases](https://github.com/nickzihanlin-beep/clipboard-append/releases). Run it from Windows. It stays in the notification area, where you can quit it. The current executables are unsigned. Build and merge logic have been checked, but the full shortcut-to-paste flow is still awaiting a Windows desktop test.
+Download the x64 ZIP for Intel or AMD, or the ARM64 ZIP for Windows on Arm, from [GitHub Releases](https://github.com/nickzihanlin-beep/clipboard-append/releases). Extract it, review the included runtime license, and run the EXE from Windows. It stays in the notification area, where you can quit it. The current executables are unsigned. Build and merge logic have been checked, but the full shortcut-to-paste flow is still awaiting a Windows desktop test.
 
 To build from source with the .NET 10 SDK:
 
@@ -48,3 +48,7 @@ dotnet publish windows/ClipboardAppend.csproj -c Release -r win-x64 --self-conta
 ```
 
 Use `win-arm64` for ARM64. The Windows app uses standard `Ctrl+C` to capture the selection. Windows may block this in applications running as administrator.
+
+## License
+
+Clipboard Append is licensed under [MIT](LICENSE). The self-contained Windows builds include [separate .NET licenses and notices](windows/licenses/README.md).

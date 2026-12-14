@@ -1,0 +1,2 @@
+# Preserve the original contents of the upstream notice files.
+windows/licenses/dotnet-10.0.16/*.txt -text -whitespace

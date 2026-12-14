@@ -1,6 +1,6 @@
 # Clipboard Append for Windows
 
-从仓库的 Releases 下载对应架构的 EXE（x64 适用于 Intel 和 AMD 电脑，ARM64 适用于 Windows on Arm），双击运行。程序在任务栏通知区域运行，可从托盘图标退出。
+从仓库的 Releases 下载对应架构的 ZIP（x64 适用于 Intel 和 AMD 电脑，ARM64 适用于 Windows on Arm）。解压后查看随包提供的 [.NET 许可证和第三方声明](licenses/README.md)，再双击 EXE。程序在任务栏通知区域运行，可从托盘图标退出。
 
 1. 在任意普通桌面应用中选中文字，或在文件资源管理器中选中文件和文件夹，按 `Ctrl+C` 复制第一批。
 2. 选中下一段文字或下一批文件，按 `Ctrl+Alt+C`，然后松开按键。可以继续追加多段或多批。

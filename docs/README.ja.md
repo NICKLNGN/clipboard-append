@@ -39,7 +39,7 @@ Raycast の設定で **Clipboard Append** を開き、**Append Selection to Clip
 
 ### Windows
 
-[GitHub Releases](https://github.com/nickzihanlin-beep/clipboard-append/releases) から、Intel・AMD の PC には x64 版、Windows on Arm には ARM64 版をダウンロードして実行します。終了は通知領域のアイコンから行えます。現在の EXE は未署名です。ビルドと結合処理は確認済みで、ショートカットから実際の貼り付けまでの Windows デスクトップ検証は未実施です。
+[GitHub Releases](https://github.com/nickzihanlin-beep/clipboard-append/releases) から、Intel・AMD の PC には x64 版、Windows on Arm には ARM64 版の ZIP をダウンロードします。解凍して同梱のランタイムのライセンスを確認し、EXE を起動します。終了は通知領域のアイコンから行えます。現在の EXE は未署名です。ビルドと結合処理は確認済みで、ショートカットから実際の貼り付けまでの Windows デスクトップ検証は未実施です。
 
 ソースからビルドするには .NET 10 SDK を使用します。
 
@@ -48,3 +48,7 @@ dotnet publish windows/ClipboardAppend.csproj -c Release -r win-x64 --self-conta
 ```
 
 ARM64 版は `win-arm64` を指定します。Windows 版は標準の `Ctrl+C` で選択内容を取得します。管理者として実行中のアプリでは Windows がこの操作を制限する場合があります。
+
+## ライセンス
+
+Clipboard Append は [MIT ライセンス](../LICENSE)が適用されます。Windows の自己完結型ビルドには、同梱の .NET 向けに[個別のライセンスと通知](../windows/licenses/README.md)が含まれます。
