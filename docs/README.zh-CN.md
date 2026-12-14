@@ -39,7 +39,7 @@ npm run dev
 
 ### Windows
 
-从 [GitHub Releases](https://github.com/nickzihanlin-beep/clipboard-append/releases) 下载对应的 ZIP。Intel 或 AMD 电脑用 x64，Windows on Arm 用 ARM64。解压后查看运行时许可证，再双击其中的 EXE。程序在任务栏通知区域运行，可通过托盘图标退出。当前 EXE 未签名，构建和合并逻辑已验证，Windows 桌面上的快捷键到粘贴流程待实测。
+从 [GitHub Releases](https://github.com/NICKLNGN/clipboard-append/releases) 下载对应的 ZIP。Intel 或 AMD 电脑用 x64，Windows on Arm 用 ARM64。解压后查看运行时许可证，再双击其中的 EXE。程序在任务栏通知区域运行，可通过托盘图标退出。当前 EXE 未签名，构建和合并逻辑已验证，Windows 桌面上的快捷键到粘贴流程待实测。
 
 使用 .NET 10 SDK 从源码构建：
 

@@ -39,7 +39,7 @@ In Raycast Settings, open **Clipboard Append** and assign `⌥⌘C` to **Append 
 
 ### Windows
 
-Download the x64 ZIP for Intel or AMD, or the ARM64 ZIP for Windows on Arm, from [GitHub Releases](https://github.com/nickzihanlin-beep/clipboard-append/releases). Extract it, review the included runtime license, and run the EXE from Windows. It stays in the notification area, where you can quit it. The current executables are unsigned. Build and merge logic have been checked, but the full shortcut-to-paste flow is still awaiting a Windows desktop test.
+Download the x64 ZIP for Intel or AMD, or the ARM64 ZIP for Windows on Arm, from [GitHub Releases](https://github.com/NICKLNGN/clipboard-append/releases). Extract it, review the included runtime license, and run the EXE from Windows. It stays in the notification area, where you can quit it. The current executables are unsigned. Build and merge logic have been checked, but the full shortcut-to-paste flow is still awaiting a Windows desktop test.
 
 To build from source with the .NET 10 SDK:
 

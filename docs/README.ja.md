@@ -39,7 +39,7 @@ Raycast の設定で **Clipboard Append** を開き、**Append Selection to Clip
 
 ### Windows
 
-[GitHub Releases](https://github.com/nickzihanlin-beep/clipboard-append/releases) から、Intel・AMD の PC には x64 版、Windows on Arm には ARM64 版の ZIP をダウンロードします。解凍して同梱のランタイムのライセンスを確認し、EXE を起動します。終了は通知領域のアイコンから行えます。現在の EXE は未署名です。ビルドと結合処理は確認済みで、ショートカットから実際の貼り付けまでの Windows デスクトップ検証は未実施です。
+[GitHub Releases](https://github.com/NICKLNGN/clipboard-append/releases) から、Intel・AMD の PC には x64 版、Windows on Arm には ARM64 版の ZIP をダウンロードします。解凍して同梱のランタイムのライセンスを確認し、EXE を起動します。終了は通知領域のアイコンから行えます。現在の EXE は未署名です。ビルドと結合処理は確認済みで、ショートカットから実際の貼り付けまでの Windows デスクトップ検証は未実施です。
 
 ソースからビルドするには .NET 10 SDK を使用します。
 
