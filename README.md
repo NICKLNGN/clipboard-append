@@ -2,6 +2,8 @@
 
 一个 macOS Raycast 扩展。把选中的文字或 Finder 中的文件追加到系统剪贴板，用普通的 `⌘V` 一次粘贴。
 
+Windows 版为独立应用，支持同样的文字和文件追加。参见 [Windows 使用说明](windows/README.md)。
+
 ## 安装
 
 需要 macOS、Raycast、Node.js 22.14+、npm，以及 Xcode Command Line Tools 或 Xcode（用于编译文件剪贴板助手）。
